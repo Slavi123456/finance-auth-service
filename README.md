@@ -51,16 +51,16 @@ npm run db:migrate
 
 ## Running
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Start with auto-reload on http://localhost:3000 |
-| `npm run build` | Compile TypeScript to `dist/` |
-| `npm start` | Run the compiled build |
-| `npm run typecheck` | Type-check without emitting files |
-| `npm run lint` | Run ESLint |
-| `npm test` | Run unit and integration tests |
+| Command               | Description                                     |
+| --------------------- | ----------------------------------------------- |
+| `npm run dev`         | Start with auto-reload on http://localhost:3000 |
+| `npm run build`       | Compile TypeScript to `dist/`                   |
+| `npm start`           | Run the compiled build                          |
+| `npm run typecheck`   | Type-check without emitting files               |
+| `npm run lint`        | Run ESLint                                      |
+| `npm test`            | Run unit and integration tests                  |
 | `npm run db:generate` | Generate a migration after changing `schema.ts` |
-| `npm run db:migrate` | Apply pending migrations |
+| `npm run db:migrate`  | Apply pending migrations                        |
 
 ## Running tests
 
@@ -75,14 +75,14 @@ npm test
 
 Interactive documentation is available at http://localhost:3000/docs when `NODE_ENV` is not `production`. The raw OpenAPI spec is at `/docs.json`.
 
-| Method | Path | Auth | Description |
-|---|---|---|---|
-| POST | `/auth/register` | No | Create an account and receive tokens |
-| POST | `/auth/login` | No | Log in and receive tokens |
-| POST | `/auth/refresh` | No | Rotate the refresh token |
-| POST | `/auth/logout` | No | Revoke a refresh token |
-| GET | `/auth/me` | Bearer | Get the current user's profile |
-| GET | `/health` | No | Health check |
+| Method | Path             | Auth   | Description                          |
+| ------ | ---------------- | ------ | ------------------------------------ |
+| POST   | `/auth/register` | No     | Create an account and receive tokens |
+| POST   | `/auth/login`    | No     | Log in and receive tokens            |
+| POST   | `/auth/refresh`  | No     | Rotate the refresh token             |
+| POST   | `/auth/logout`   | No     | Revoke a refresh token               |
+| GET    | `/auth/me`       | Bearer | Get the current user's profile       |
+| GET    | `/health`        | No     | Health check                         |
 
 ## Project structure
 
