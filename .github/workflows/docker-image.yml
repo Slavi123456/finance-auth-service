@@ -8,7 +8,8 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest]
-    runs-on: ${{os}}
+        node_version: [24.x]
+    runs-on: ${{matrix.os}}
     steps:
       - name: Clone the repository
         uses: actions/checkout@v7
@@ -16,7 +17,7 @@ jobs:
       - name: Setup Node js
         uses: actions/setup-node@v7
         with:
-          node-version-file: ${{node_version}}
+          node-version-file: ${{matrix.node_version}}
           cache: npm
 
       - name: Install dependencies
