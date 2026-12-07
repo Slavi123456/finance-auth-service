@@ -1,28 +1,28 @@
 name: Unit and Integration test
-on: 
+on:
   push:
   pull_request:
-jobs: 
-  Integration_tests: 
+jobs:
+  Integration_tests:
     strategy:
-      matrix: 
+      matrix:
         os: [ubuntu-latest]
-        node_version: [24.x] 
+        node_version: [24.x]
     runs-on: ${{matrix.os}}
     steps:
-      - name: Enable the preinstalled on the OS PostgreSQL service 
+      - name: Enable the preinstalled on the OS PostgreSQL service
         run: |
           sudo systemctl start postgresql.service
           pg_isready
           sudo -u postgres createuser -s -d -r -w 
           sudo -u postgres createdb -O runner auth_test
-      
+
       - name: Check PostgreSQL version
         run: psql --version
 
       - name: Clone the repository
         uses: actions/checkout@v7
-      
+
       - name: Setup Node js
         uses: actions/setup-node@v7
         with:
@@ -31,38 +31,32 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-      
+
       - name: Run migrations
         run: npm run db:migrate
-        env: 
-          DATABASE_URL:  postgres://runner@localhost:5432/auth_test
-      
+        env:
+          DATABASE_URL: postgres://runner@localhost:5432/auth_test
+
       - name: Run tests
         run: npm run test:integration
-        env: 
+        env:
           NODE_ENV: test
           DATABASE_URL: postgres://runner@localhost:5432/auth_test
           JWT_ACCESS_SECRET: ${{ secrets.TEST_JWT_ACCESS_SECRET }}
           BCRYPT_ROUNDS: 4
 
-  Unit_tests: 
+  Unit_tests:
     strategy:
-      matrix: 
+      matrix:
         os: [ubuntu-latest]
-        node_version: [24.x] 
+        node_version: [24.x]
     runs-on: ${{matrix.os}}
-    steps:  
+    steps:
       - name: Clone the repository
         uses: actions/checkout@v7
-      
+
       - name: Install dependencies
         run: npm ci
-      
+
       - name: Run tests
-        run: npm run test:unit 
-      
-
-
-      
-
-
+        run: npm run test:unit
