@@ -4,6 +4,6 @@ import { db } from "../../src/db/client.js";
 
 // beforeEach(async () => {
 //   await db.execute(`
-//     TRUNCATE users, refresh_tokens CASCADE 
+//     TRUNCATE users, refresh_tokens CASCADE
 //   `);
 // });
