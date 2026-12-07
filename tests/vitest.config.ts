@@ -1,12 +1,22 @@
+import { loadEnv } from "vite";
 import { defineConfig } from "vitest/config";
+
+const env = loadEnv("test", process.cwd(), "");
+
+if (!env.DATABASE_URL?.includes("test")) {
+  throw new Error(
+    "DATABASE_URL in .env.test must point to a test database, not your dev one."
+  );
+}
 
 export default defineConfig({
   test: {
-    env: {
-      NODE_ENV: "test",
-      DATABASE_URL: "postgres://auth:auth@localhost:5433/auth_test",
-      JWT_ACCESS_SECRET: "test-secret-that-is-at-least-32-characters-long",
-      BCRYPT_ROUNDS: "4",
-    },
+    env,
+    include: ["tests/integration/**/*.test.ts"],
+    fileParallelism: false,
+    testTimeout: 15_000,
+    hookTimeout: 30_000,
+    setupFiles: ["./tests/integration/setup.ts"]
   },
 });
+
