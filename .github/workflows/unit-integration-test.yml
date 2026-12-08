@@ -19,7 +19,7 @@ jobs:
         run: |
           sudo systemctl start postgresql.service
           pg_isready
-          sudo -u postgres psql -c "ALTER USER postgres WITH PASSWORD '${DATABASE_PASSWORD}'';"
+          sudo -u postgres psql -c "ALTER USER postgres WITH PASSWORD '${DATABASE_PASSWORD}';"
           sudo -u postgres createdb -O postgres auth_test
 
       - name: Check PostgreSQL version
