@@ -9,11 +9,17 @@ jobs:
         os: [ubuntu-latest]
         node_version: [24.x]
     runs-on: ${{matrix.os}}
+
+    env:
+      DATABASE_PASSWORD: postgres
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/auth_test
+
     steps:
       - name: Enable the preinstalled on the OS PostgreSQL service
         run: |
           sudo systemctl start postgresql.service
           pg_isready
+          sudo -u postgres psql -c "ALTER USER postgres WITH PASSWORD '${DATABASE_PASSWORD}'';"
           sudo -u postgres createdb -O postgres auth_test
 
       - name: Check PostgreSQL version
@@ -25,22 +31,30 @@ jobs:
       - name: Setup Node js
         uses: actions/setup-node@v7
         with:
-          node-version: ${{matrix.node_version}}
+          node-version: ${{ matrix.node_version }}
           cache: npm
 
       - name: Install dependencies
         run: npm ci
 
+      - name: Check database connection
+        run: |
+          PGPASSWORD="$DATABASE_PASSWORD" psql \
+            -h localhost \
+            -U postgres \
+            -d auth_test \
+            -c "SELECT current_database(), current_user;"
+
       - name: Run migrations
         run: npm run db:migrate
         env:
-          DATABASE_URL: postgres://postgres@localhost:5432/auth_test
+          DATABASE_URL: ${DATABASE_URL}
 
       - name: Run tests
         run: npm run test:integration
         env:
           NODE_ENV: test
-          DATABASE_URL: postgres://postgres@localhost:5432/auth_test
+          DATABASE_URL: ${DATABASE_URL}
           JWT_ACCESS_SECRET: ${{ secrets.TEST_JWT_ACCESS_SECRET }}
           BCRYPT_ROUNDS: 4
 
