@@ -47,15 +47,12 @@ jobs:
 
       - name: Run migrations
         run: npm run db:migrate
-        env:
-          DATABASE_URL: ${DATABASE_URL}
 
       - name: Run tests
         run: npm run test:integration
         env:
           NODE_ENV: test
-          DATABASE_URL: ${DATABASE_URL}
-          JWT_ACCESS_SECRET: ${{ secrets.TEST_JWT_ACCESS_SECRET }}
+          JWT_ACCESS_SECRET: ${{ secrets.JWT_ACCESS_SECRET }}
           BCRYPT_ROUNDS: 4
 
   Unit_tests:
